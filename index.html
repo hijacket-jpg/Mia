@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#000000">
+
+  <!-- ✏️ EDITAR: Título de la pestaña del navegador -->
+  <title>For you</title>
+
+  <!-- Google Fonts: display Harajuku, cuerpo legible y caligráfica para el pergamino -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Pacifico&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Estilos externos -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- =========================================================
+       AUDIO DE FONDO (se activa al tocar "alo" por políticas móviles)
+       ========================================================= -->
+  <!-- ✏️ EDITAR: Ruta de tu canción (.mp3, .m4a u .ogg) -->
+  <audio id="musica" src="frou frou - A New Kind Of Love.mp3" loop preload="auto"></audio>
+
+  <!-- =========================================================
+       CATÁLOGO SVG OCULTO: SÍMBOLOS DE GERANIOS, FLORETES, PÉTALOS Y HOJA
+       (Usa width/height 0 en vez de display:none para que Safari
+        móvil mantenga activos los degradados radiales en <use>)
+       ========================================================= -->
+  <svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <!-- Degradados radiales para pétalos -->
+      <radialGradient id="grad-rojo" cx="50%" cy="88%" r="92%">
+        <stop offset="0%" stop-color="#6e0520"/>
+        <stop offset="32%" stop-color="#d91646"/>
+        <stop offset="78%" stop-color="#ff4d72"/>
+        <stop offset="100%" stop-color="#ff8fa5"/>
+      </radialGradient>
+
+      <radialGradient id="grad-rosa" cx="50%" cy="88%" r="92%">
+        <stop offset="0%" stop-color="#b51763"/>
+        <stop offset="35%" stop-color="#ff5ea8"/>
+        <stop offset="80%" stop-color="#ffa1cd"/>
+        <stop offset="100%" stop-color="#ffe0ef"/>
+      </radialGradient>
+
+      <radialGradient id="grad-fucsia" cx="50%" cy="88%" r="92%">
+        <stop offset="0%" stop-color="#6a004c"/>
+        <stop offset="34%" stop-color="#f20f8a"/>
+        <stop offset="78%" stop-color="#ff5eb7"/>
+        <stop offset="100%" stop-color="#ffb8e1"/>
+      </radialGradient>
+
+      <radialGradient id="grad-coral" cx="50%" cy="88%" r="92%">
+        <stop offset="0%" stop-color="#a8202c"/>
+        <stop offset="34%" stop-color="#ff5c57"/>
+        <stop offset="78%" stop-color="#ff8f7a"/>
+        <stop offset="100%" stop-color="#ffd0c2"/>
+      </radialGradient>
+
+      <radialGradient id="grad-blanco" cx="50%" cy="90%" r="92%">
+        <stop offset="0%" stop-color="#ff7a90"/>
+        <stop offset="22%" stop-color="#ffdce3"/>
+        <stop offset="56%" stop-color="#fff5f7"/>
+        <stop offset="100%" stop-color="#ffffff"/>
+      </radialGradient>
+
+      <radialGradient id="grad-hoja" cx="50%" cy="56%" r="55%">
+        <stop offset="0%" stop-color="#8be098"/>
+        <stop offset="55%" stop-color="#43a359"/>
+        <stop offset="100%" stop-color="#225736"/>
+      </radialGradient>
+    </defs>
+
+    <!-- VARIANTE 1: Geranio Rojo (umbela de 5 flores de 5 pétalos) -->
+    <symbol id="geranio-rojo" viewBox="0 0 120 120">
+      <g opacity="0.9">
+        <path d="M58,60 Q60,92 64,108" fill="none" stroke="#2f6e3f" stroke-width="2.6" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(43,39) scale(0.92) rotate(-14)">
+        <g fill="url(#grad-rojo)" stroke="#61041c" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="none" stroke="#5e0319" stroke-width="0.5" stroke-linecap="round" opacity="0.45">
+          <path d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(72)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(144)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(216)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(288)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+        </g>
+        <g fill="#ffe066">
+          <circle cx="0" cy="-5.7" r="1.15"/><circle cx="5.4" cy="-1.8" r="1.15"/>
+          <circle cx="3.3" cy="4.6" r="1.15"/><circle cx="-3.3" cy="4.6" r="1.15"/><circle cx="-5.4" cy="-1.8" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.6" fill="#4f0517"/>
+      </g>
+      <g transform="translate(77,38) scale(0.92) rotate(18)">
+        <g fill="url(#grad-rojo)" stroke="#61041c" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="none" stroke="#5e0319" stroke-width="0.5" stroke-linecap="round" opacity="0.45">
+          <path d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(72)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(144)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(216)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(288)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+        </g>
+        <g fill="#ffe066">
+          <circle cx="0" cy="-5.7" r="1.15"/><circle cx="5.4" cy="-1.8" r="1.15"/>
+          <circle cx="3.3" cy="4.6" r="1.15"/><circle cx="-3.3" cy="4.6" r="1.15"/><circle cx="-5.4" cy="-1.8" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.6" fill="#4f0517"/>
+      </g>
+      <g transform="translate(39,73) scale(0.94) rotate(-25)">
+        <g fill="url(#grad-rojo)" stroke="#61041c" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="none" stroke="#5e0319" stroke-width="0.5" stroke-linecap="round" opacity="0.45">
+          <path d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(72)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(144)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(216)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(288)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+        </g>
+        <g fill="#ffe066">
+          <circle cx="0" cy="-5.7" r="1.15"/><circle cx="5.4" cy="-1.8" r="1.15"/>
+          <circle cx="3.3" cy="4.6" r="1.15"/><circle cx="-3.3" cy="4.6" r="1.15"/><circle cx="-5.4" cy="-1.8" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.6" fill="#4f0517"/>
+      </g>
+      <g transform="translate(81,74) scale(0.94) rotate(22)">
+        <g fill="url(#grad-rojo)" stroke="#61041c" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="none" stroke="#5e0319" stroke-width="0.5" stroke-linecap="round" opacity="0.45">
+          <path d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(72)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(144)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(216)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(288)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+        </g>
+        <g fill="#ffe066">
+          <circle cx="0" cy="-5.7" r="1.15"/><circle cx="5.4" cy="-1.8" r="1.15"/>
+          <circle cx="3.3" cy="4.6" r="1.15"/><circle cx="-3.3" cy="4.6" r="1.15"/><circle cx="-5.4" cy="-1.8" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.6" fill="#4f0517"/>
+      </g>
+      <g transform="translate(60,57) scale(1.04) rotate(8)">
+        <g fill="url(#grad-rojo)" stroke="#61041c" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="none" stroke="#5e0319" stroke-width="0.55" stroke-linecap="round" opacity="0.5">
+          <path d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(72)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(144)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(216)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(288)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+        </g>
+        <g stroke="#fff3c4" stroke-width="0.65" stroke-linecap="round">
+          <line x1="0" y1="0" x2="0" y2="-5.8"/><line x1="0" y1="0" x2="5.5" y2="-1.8"/>
+          <line x1="0" y1="0" x2="3.4" y2="4.7"/><line x1="0" y1="0" x2="-3.4" y2="4.7"/><line x1="0" y1="0" x2="-5.5" y2="-1.8"/>
+        </g>
+        <g fill="#ffe066">
+          <circle cx="0" cy="-6" r="1.25"/><circle cx="5.7" cy="-1.9" r="1.25"/>
+          <circle cx="3.5" cy="4.9" r="1.25"/><circle cx="-3.5" cy="4.9" r="1.25"/><circle cx="-5.7" cy="-1.9" r="1.25"/>
+        </g>
+        <circle cx="0" cy="0" r="1.7" fill="#4f0517"/>
+      </g>
+    </symbol>
+
+    <!-- VARIANTE 2: Geranio Rosa Pastel -->
+    <symbol id="geranio-rosa" viewBox="0 0 120 120">
+      <g opacity="0.9">
+        <path d="M60,62 Q58,92 55,109" fill="none" stroke="#357a49" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(43,40) scale(0.92) rotate(-18)">
+        <g fill="url(#grad-rosa)" stroke="#a31559" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="none" stroke="#9e1455" stroke-width="0.5" stroke-linecap="round" opacity="0.45">
+          <path d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(72)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(144)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(216)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(288)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+        </g>
+        <g fill="#ffe873">
+          <circle cx="0" cy="-5.5" r="1.15"/><circle cx="5.2" cy="-1.7" r="1.15"/>
+          <circle cx="3.2" cy="4.4" r="1.15"/><circle cx="-3.2" cy="4.4" r="1.15"/><circle cx="-5.2" cy="-1.7" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#820d43"/>
+      </g>
+      <g transform="translate(77,40) scale(0.92) rotate(12)">
+        <g fill="url(#grad-rosa)" stroke="#a31559" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#ffe873">
+          <circle cx="0" cy="-5.5" r="1.15"/><circle cx="5.2" cy="-1.7" r="1.15"/>
+          <circle cx="3.2" cy="4.4" r="1.15"/><circle cx="-3.2" cy="4.4" r="1.15"/><circle cx="-5.2" cy="-1.7" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#820d43"/>
+      </g>
+      <g transform="translate(40,74) scale(0.95) rotate(24)">
+        <g fill="url(#grad-rosa)" stroke="#a31559" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#ffe873">
+          <circle cx="0" cy="-5.5" r="1.15"/><circle cx="5.2" cy="-1.7" r="1.15"/>
+          <circle cx="3.2" cy="4.4" r="1.15"/><circle cx="-3.2" cy="4.4" r="1.15"/><circle cx="-5.2" cy="-1.7" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#820d43"/>
+      </g>
+      <g transform="translate(80,74) scale(0.95) rotate(-10)">
+        <g fill="url(#grad-rosa)" stroke="#a31559" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#ffe873">
+          <circle cx="0" cy="-5.5" r="1.15"/><circle cx="5.2" cy="-1.7" r="1.15"/>
+          <circle cx="3.2" cy="4.4" r="1.15"/><circle cx="-3.2" cy="4.4" r="1.15"/><circle cx="-5.2" cy="-1.7" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#820d43"/>
+      </g>
+      <g transform="translate(60,57) scale(1.04) rotate(36)">
+        <g fill="url(#grad-rosa)" stroke="#a31559" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="none" stroke="#9e1455" stroke-width="0.55" stroke-linecap="round" opacity="0.48">
+          <path d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(72)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(144)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(216)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(288)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+        </g>
+        <g stroke="#fff8d6" stroke-width="0.65" stroke-linecap="round">
+          <line x1="0" y1="0" x2="0" y2="-5.8"/><line x1="0" y1="0" x2="5.5" y2="-1.8"/>
+          <line x1="0" y1="0" x2="3.4" y2="4.7"/><line x1="0" y1="0" x2="-3.4" y2="4.7"/><line x1="0" y1="0" x2="-5.5" y2="-1.8"/>
+        </g>
+        <g fill="#ffe873">
+          <circle cx="0" cy="-6" r="1.25"/><circle cx="5.7" cy="-1.9" r="1.25"/>
+          <circle cx="3.5" cy="4.9" r="1.25"/><circle cx="-3.5" cy="4.9" r="1.25"/><circle cx="-5.7" cy="-1.9" r="1.25"/>
+        </g>
+        <circle cx="0" cy="0" r="1.7" fill="#820d43"/>
+      </g>
+    </symbol>
+
+    <!-- VARIANTE 3: Geranio Fucsia y Coral (umbela bicolor vibrante) -->
+    <symbol id="geranio-fucsia-coral" viewBox="0 0 120 120">
+      <g opacity="0.9">
+        <path d="M59,60 Q63,92 61,108" fill="none" stroke="#2d7041" stroke-width="2.5" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(42,40) scale(0.92) rotate(10)">
+        <g fill="url(#grad-coral)" stroke="#8c1c26" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#fff099">
+          <circle cx="0" cy="-5.4" r="1.1"/><circle cx="5.1" cy="-1.7" r="1.1"/>
+          <circle cx="3.2" cy="4.3" r="1.1"/><circle cx="-3.2" cy="4.3" r="1.1"/><circle cx="-5.1" cy="-1.7" r="1.1"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#70131e"/>
+      </g>
+      <g transform="translate(78,39) scale(0.92) rotate(-14)">
+        <g fill="url(#grad-fucsia)" stroke="#5c0042" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#ffe266">
+          <circle cx="0" cy="-5.4" r="1.1"/><circle cx="5.1" cy="-1.7" r="1.1"/>
+          <circle cx="3.2" cy="4.3" r="1.1"/><circle cx="-3.2" cy="4.3" r="1.1"/><circle cx="-5.1" cy="-1.7" r="1.1"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#4c0037"/>
+      </g>
+      <g transform="translate(39,74) scale(0.94) rotate(-20)">
+        <g fill="url(#grad-fucsia)" stroke="#5c0042" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#ffe266">
+          <circle cx="0" cy="-5.4" r="1.1"/><circle cx="5.1" cy="-1.7" r="1.1"/>
+          <circle cx="3.2" cy="4.3" r="1.1"/><circle cx="-3.2" cy="4.3" r="1.1"/><circle cx="-5.1" cy="-1.7" r="1.1"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#4c0037"/>
+      </g>
+      <g transform="translate(81,74) scale(0.94) rotate(28)">
+        <g fill="url(#grad-coral)" stroke="#8c1c26" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#fff099">
+          <circle cx="0" cy="-5.4" r="1.1"/><circle cx="5.1" cy="-1.7" r="1.1"/>
+          <circle cx="3.2" cy="4.3" r="1.1"/><circle cx="-3.2" cy="4.3" r="1.1"/><circle cx="-5.1" cy="-1.7" r="1.1"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#70131e"/>
+      </g>
+      <g transform="translate(60,57) scale(1.05) rotate(18)">
+        <g fill="url(#grad-fucsia)" stroke="#5c0042" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="none" stroke="#590040" stroke-width="0.55" stroke-linecap="round" opacity="0.48">
+          <path d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(72)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(144)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(216)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(288)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+        </g>
+        <g stroke="#fff8d6" stroke-width="0.65" stroke-linecap="round">
+          <line x1="0" y1="0" x2="0" y2="-5.8"/><line x1="0" y1="0" x2="5.5" y2="-1.8"/>
+          <line x1="0" y1="0" x2="3.4" y2="4.7"/><line x1="0" y1="0" x2="-3.4" y2="4.7"/><line x1="0" y1="0" x2="-5.5" y2="-1.8"/>
+        </g>
+        <g fill="#ffe266">
+          <circle cx="0" cy="-6" r="1.25"/><circle cx="5.7" cy="-1.9" r="1.25"/>
+          <circle cx="3.5" cy="4.9" r="1.25"/><circle cx="-3.5" cy="4.9" r="1.25"/><circle cx="-5.7" cy="-1.9" r="1.25"/>
+        </g>
+        <circle cx="0" cy="0" r="1.7" fill="#4c0037"/>
+      </g>
+    </symbol>
+
+    <!-- VARIANTE 4: Geranio Blanco con centro rubor -->
+    <symbol id="geranio-blanco" viewBox="0 0 120 120">
+      <g opacity="0.9">
+        <path d="M60,61 Q59,92 63,108" fill="none" stroke="#3b8250" stroke-width="2.4" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(43,39) scale(0.92) rotate(-12)">
+        <g fill="url(#grad-blanco)" stroke="#db8aa0" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#f5b83d">
+          <circle cx="0" cy="-5.4" r="1.15"/><circle cx="5.1" cy="-1.7" r="1.15"/>
+          <circle cx="3.2" cy="4.3" r="1.15"/><circle cx="-3.2" cy="4.3" r="1.15"/><circle cx="-5.1" cy="-1.7" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#d94f6e"/>
+      </g>
+      <g transform="translate(77,39) scale(0.92) rotate(16)">
+        <g fill="url(#grad-blanco)" stroke="#db8aa0" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#f5b83d">
+          <circle cx="0" cy="-5.4" r="1.15"/><circle cx="5.1" cy="-1.7" r="1.15"/>
+          <circle cx="3.2" cy="4.3" r="1.15"/><circle cx="-3.2" cy="4.3" r="1.15"/><circle cx="-5.1" cy="-1.7" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#d94f6e"/>
+      </g>
+      <g transform="translate(40,73) scale(0.94) rotate(-22)">
+        <g fill="url(#grad-blanco)" stroke="#db8aa0" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#f5b83d">
+          <circle cx="0" cy="-5.4" r="1.15"/><circle cx="5.1" cy="-1.7" r="1.15"/>
+          <circle cx="3.2" cy="4.3" r="1.15"/><circle cx="-3.2" cy="4.3" r="1.15"/><circle cx="-5.1" cy="-1.7" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#d94f6e"/>
+      </g>
+      <g transform="translate(80,73) scale(0.94) rotate(22)">
+        <g fill="url(#grad-blanco)" stroke="#db8aa0" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#f5b83d">
+          <circle cx="0" cy="-5.4" r="1.15"/><circle cx="5.1" cy="-1.7" r="1.15"/>
+          <circle cx="3.2" cy="4.3" r="1.15"/><circle cx="-3.2" cy="4.3" r="1.15"/><circle cx="-5.1" cy="-1.7" r="1.15"/>
+        </g>
+        <circle cx="0" cy="0" r="1.5" fill="#d94f6e"/>
+      </g>
+      <g transform="translate(60,57) scale(1.04) rotate(5)">
+        <g fill="url(#grad-blanco)" stroke="#db8aa0" stroke-width="0.55">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="none" stroke="#e0809a" stroke-width="0.55" stroke-linecap="round" opacity="0.5">
+          <path d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(72)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(144)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(216)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(288)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+        </g>
+        <g stroke="#ffe8aa" stroke-width="0.6" stroke-linecap="round">
+          <line x1="0" y1="0" x2="0" y2="-5.8"/><line x1="0" y1="0" x2="5.5" y2="-1.8"/>
+          <line x1="0" y1="0" x2="3.4" y2="4.7"/><line x1="0" y1="0" x2="-3.4" y2="4.7"/><line x1="0" y1="0" x2="-5.5" y2="-1.8"/>
+        </g>
+        <g fill="#f5b83d">
+          <circle cx="0" cy="-6" r="1.25"/><circle cx="5.7" cy="-1.9" r="1.25"/>
+          <circle cx="3.5" cy="4.9" r="1.25"/><circle cx="-3.5" cy="4.9" r="1.25"/><circle cx="-5.7" cy="-1.9" r="1.25"/>
+        </g>
+        <circle cx="0" cy="0" r="1.7" fill="#d94f6e"/>
+      </g>
+    </symbol>
+
+    <!-- FLORETE SUELTO ROSA (caída ligera e intermedia) -->
+    <symbol id="flor-geranio-rosa" viewBox="0 0 60 60">
+      <g transform="translate(30,30)">
+        <g fill="url(#grad-rosa)" stroke="#a31559" stroke-width="0.6">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="none" stroke="#9e1455" stroke-width="0.55" stroke-linecap="round" opacity="0.48">
+          <path d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(72)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(144)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(216)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+          <path transform="rotate(288)" d="M0,-3.5 Q-4,-11.5 -5.5,-18.5 M0,-3.5 L0,-20.5 M0,-3.5 Q4,-11.5 5.5,-18.5"/>
+        </g>
+        <g fill="#ffe873">
+          <circle cx="0" cy="-6" r="1.4"/><circle cx="5.7" cy="-1.9" r="1.4"/>
+          <circle cx="3.5" cy="4.9" r="1.4"/><circle cx="-3.5" cy="4.9" r="1.4"/><circle cx="-5.7" cy="-1.9" r="1.4"/>
+        </g>
+        <circle cx="0" cy="0" r="1.8" fill="#820d43"/>
+      </g>
+    </symbol>
+
+    <!-- FLORETE SUELTO ROJO (caída ligera e intermedia) -->
+    <symbol id="flor-geranio-roja" viewBox="0 0 60 60">
+      <g transform="translate(30,30)">
+        <g fill="url(#grad-rojo)" stroke="#61041c" stroke-width="0.6">
+          <path d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(72)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(144)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(216)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+          <path transform="rotate(288)" d="M0,-1.5 C-9.5,-6 -15.5,-15 -8.5,-22.5 C-3,-26.5 3,-26.5 8.5,-22.5 C15.5,-15 9.5,-6 0,-1.5 Z"/>
+        </g>
+        <g fill="#ffe066">
+          <circle cx="0" cy="-6" r="1.4"/><circle cx="5.7" cy="-1.9" r="1.4"/>
+          <circle cx="3.5" cy="4.9" r="1.4"/><circle cx="-3.5" cy="4.9" r="1.4"/><circle cx="-5.7" cy="-1.9" r="1.4"/>
+        </g>
+        <circle cx="0" cy="0" r="1.8" fill="#4f0517"/>
+      </g>
+    </symbol>
+
+    <!-- PÉTALOS SUELTOS (dan ritmo y volumen de lluvia real) -->
+    <symbol id="petalo-geranio-rosa" viewBox="0 0 40 40">
+      <g transform="translate(20,34)">
+        <path d="M0,0 C-11,-5 -16,-16 -8,-25 C-3,-29 3,-29 8,-25 C16,-16 11,-5 0,0 Z"
+              fill="url(#grad-rosa)" stroke="#a31559" stroke-width="0.6"/>
+        <path d="M0,-2 Q-3.5,-12 -5,-20 M0,-2 L0,-23 M0,-2 Q3.5,-12 5,-20"
+              fill="none" stroke="#9e1455" stroke-width="0.55" stroke-linecap="round" opacity="0.45"/>
+      </g>
+    </symbol>
+
+    <symbol id="petalo-geranio-rojo" viewBox="0 0 40 40">
+      <g transform="translate(20,34)">
+        <path d="M0,0 C-11,-5 -16,-16 -8,-25 C-3,-29 3,-29 8,-25 C16,-16 11,-5 0,0 Z"
+              fill="url(#grad-rojo)" stroke="#61041c" stroke-width="0.6"/>
+        <path d="M0,-2 Q-3.5,-12 -5,-20 M0,-2 L0,-23 M0,-2 Q3.5,-12 5,-20"
+              fill="none" stroke="#5e0319" stroke-width="0.55" stroke-linecap="round" opacity="0.45"/>
+      </g>
+    </symbol>
+
+    <symbol id="petalo-geranio-coral" viewBox="0 0 40 40">
+      <g transform="translate(20,34)">
+        <path d="M0,0 C-11,-5 -16,-16 -8,-25 C-3,-29 3,-29 8,-25 C16,-16 11,-5 0,0 Z"
+              fill="url(#grad-coral)" stroke="#8c1c26" stroke-width="0.6"/>
+        <path d="M0,-2 Q-3.5,-12 -5,-20 M0,-2 L0,-23 M0,-2 Q3.5,-12 5,-20"
+              fill="none" stroke="#851522" stroke-width="0.55" stroke-linecap="round" opacity="0.45"/>
+      </g>
+    </symbol>
+
+    <!-- HOJA LOBULADA DE GERANIO -->
+    <symbol id="hoja-geranio" viewBox="0 0 100 100">
+      <path d="M50,62 C49,75 47,86 44,94" fill="none" stroke="#2c633a" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M50,64
+               C41,72 28,74 22,64
+               C15,61 10,50 16,42
+               C14,32 22,22 32,23
+               C38,14 48,11 55,16
+               C64,12 75,18 76,27
+               C86,31 90,42 84,51
+               C88,61 79,71 69,69
+               C64,74 55,71 50,64 Z"
+            fill="url(#grad-hoja)" stroke="#1e4a2b" stroke-width="1.2" stroke-linejoin="round"/>
+      <path d="M31,56 C25,46 31,32 45,28 C58,25 71,32 72,44 C73,53 65,61 57,59"
+            fill="none" stroke="#5b2c2a" stroke-width="5" stroke-linecap="round" opacity="0.22"/>
+      <g fill="none" stroke="#a6ebb0" stroke-width="1" stroke-linecap="round" opacity="0.58">
+        <path d="M50,61 Q49,42 52,20"/>
+        <path d="M50,61 Q39,46 27,31"/>
+        <path d="M50,61 Q34,55 19,50"/>
+        <path d="M50,61 Q61,44 72,30"/>
+        <path d="M50,61 Q67,53 81,46"/>
+        <path d="M50,61 Q61,60 72,64"/>
+        <path d="M50,61 Q38,62 28,65"/>
+      </g>
+    </symbol>
+  </svg>
+
+  <!-- =========================================================
+       ESCENA 1: PANTALLA DE INICIO (fondo #000 minimalista)
+       ========================================================= -->
+  <div id="intro-screen" class="intro-screen" role="dialog" aria-modal="true" aria-label="Pantalla de inicio">
+    <button id="btn-alo" class="btn-alo" type="button" aria-label="Abrir sorpresa y reproducir música">
+      alo
+    </button>
+  </div>
+
+  <!-- =========================================================
+       TRANSICIÓN: TELÓN HARAJUKU (se abre hacia los lados)
+       ========================================================= -->
+  <div id="telon" class="telon" aria-hidden="true">
+    <div class="telon-panel telon-panel--izq"></div>
+    <div class="telon-panel telon-panel--der"></div>
+    <div class="telon-brillo"></div>
+  </div>
+
+  <!-- =========================================================
+       ESCENA 2: PÁGINA PRINCIPAL (ESTILO HARAJUKU)
+       ========================================================= -->
+  <main id="escena-principal" class="escena-principal" aria-hidden="true">
+
+    <!-- Fondo animado GPU (transform/opacity) + patrones pastel -->
+    <div class="fondo-animado" aria-hidden="true"></div>
+    <div class="fondo-patrones" aria-hidden="true"></div>
+
+    <!-- Capa decorativa Harajuku -->
+    <div class="decora-capa" aria-hidden="true">
+      <svg class="deco-item deco-item--1" viewBox="0 0 24 24"><path d="M12 1l2.8 7.5L22 11l-7.2 2.5L12 21l-2.8-7.5L2 11l7.2-2.5z"/></svg>
+      <svg class="deco-item deco-item--2" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.8-9.5-9.2C.9 8.2 3.1 4.5 7 4.5c2.2 0 3.9 1.2 5 2.8 1.1-1.6 2.8-2.8 5-2.8 3.9 0 6.1 3.7 4.5 7.3C19.5 16.2 12 21 12 21z"/></svg>
+      <svg class="deco-item deco-item--3" viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.5 6.5 20 8 13.4 3 9l6.4-.6z"/></svg>
+      <svg class="deco-item deco-item--4" viewBox="0 0 24 24"><path d="M12 1l2.8 7.5L22 11l-7.2 2.5L12 21l-2.8-7.5L2 11l7.2-2.5z"/></svg>
+      <svg class="deco-item deco-item--5" viewBox="0 0 24 24"><path d="M12 21s-7.5-4.8-9.5-9.2C.9 8.2 3.1 4.5 7 4.5c2.2 0 3.9 1.2 5 2.8 1.1-1.6 2.8-2.8 5-2.8 3.9 0 6.1 3.7 4.5 7.3C19.5 16.2 12 21 12 21z"/></svg>
+      <svg class="deco-item deco-item--6" viewBox="0 0 24 24"><path d="M12 2l2.6 6.4L21 9l-5 4.4L17.5 20 12 16.5 6.5 20 8 13.4 3 9l6.4-.6z"/></svg>
+    </div>
+
+    <!-- Capa trasera/media de lluvia de geranios (detrás de tarjetas y pergamino) -->
+    <div id="lluvia-geranios" class="lluvia-geranios lluvia-geranios--fondo" aria-hidden="true"></div>
+
+    <!-- Botón discreto flotante para pausar/reanudar la música -->
+    <button id="btn-musica" class="btn-musica" type="button" aria-label="Pausar música" aria-pressed="false" title="Pausar o reanudar música">
+      <svg class="icono-on" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M12 3v10.55A4 4 0 1 0 14 17V7h4V3h-6z"/>
+      </svg>
+      <svg class="icono-off" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4.27 3L3 4.27 12 13.27v.28A4 4 0 1 0 14 17v-1.73l5.73 5.73L21 19.73 4.27 3zM14 7h4V3h-6v5.18l2 2V7z"/>
+      </svg>
+    </button>
+
+    <!-- Grid principal: cabecera + 4 tarjetas en esquinas + pergamino central -->
+    <div class="layout-grid">
+
+      <!-- CABECERA SUPERIOR -->
+      <header class="cabecera">
+        <div class="titulo-badge">
+          <!-- ✏️ EDITAR: Título o dedicatoria corta en la parte superior -->
+          <h1 id="titulo-principal" class="titulo-principal">fuwa fuwari fuwa fuwaru</h1>
+        </div>
+      </header>
+
+      <!-- TARJETA 1 (Superior izquierda) -->
+      <div class="tarjeta-slot tarjeta-slot--1">
+        <div class="tarjeta-flipper" role="button" tabindex="0" aria-pressed="false" aria-label="Tarjeta 1: toca para voltear y leer el mensaje">
+          <div class="tarjeta-inner">
+            <div class="tarjeta-cara tarjeta-cara--frente">
+              <!-- ✏️ EDITAR: Ruta y descripción de la imagen 1 -->
+              <img class="tarjeta-img" src="lagoona.jpg" alt="Imagen 1" loading="eager" decoding="async">
+              <div class="img-fallback" aria-hidden="true"><span>★</span><small>Foto 1</small></div>
+              <span class="tarjeta-sticker" aria-hidden="true">♡</span>
+            </div>
+            <div class="tarjeta-cara tarjeta-cara--atras">
+              <div class="tarjeta-texto-wrap">
+                <!-- ✏️ EDITAR: Texto al reverso de la tarjeta 1 -->
+                <p class="tarjeta-texto">Solo pasaba a recordarte que no mereces estar triste u llorar por nada ni nadie. Espero que hoy te sientas mejor</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETA 2 (Superior derecha) -->
+      <div class="tarjeta-slot tarjeta-slot--2">
+        <div class="tarjeta-flipper" role="button" tabindex="0" aria-pressed="false" aria-label="Tarjeta 2: toca para voltear y leer el mensaje">
+          <div class="tarjeta-inner">
+            <div class="tarjeta-cara tarjeta-cara--frente">
+              <!-- ✏️ EDITAR: Ruta y descripción de la imagen 2 -->
+              <img class="tarjeta-img" src="misa.jpg" alt="Imagen 2" loading="eager" decoding="async">
+              <div class="img-fallback" aria-hidden="true"><span>♡</span><small>Foto 2</small></div>
+              <span class="tarjeta-sticker" aria-hidden="true">✦</span>
+            </div>
+            <div class="tarjeta-cara tarjeta-cara--atras">
+              <div class="tarjeta-texto-wrap">
+                <!-- ✏️ EDITAR: Texto al reverso de la tarjeta 2 -->
+                <p class="tarjeta-texto">Me gusta mucho hablar contigo, si te soy sincero me encantaria conocerte mejor</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PERGAMINO CENTRAL (inicialmente cerrado) -->
+      <section class="zona-pergamino" aria-label="Carta dedicatoria en pergamino">
+        <div id="pergamino" class="pergamino">
+
+          <button type="button" class="pergamino-rodillo pergamino-rodillo--sup" aria-expanded="false" aria-controls="pergamino-contenido" aria-label="Abrir o cerrar pergamino">
+            <span class="rodillo-remate rodillo-remate--izq" aria-hidden="true"></span>
+            <span class="rodillo-cuerpo" aria-hidden="true"></span>
+            <span class="rodillo-remate rodillo-remate--der" aria-hidden="true"></span>
+          </button>
+
+          <div id="pergamino-contenido" class="pergamino-papel" aria-hidden="true">
+            <span class="pergamino-deco pergamino-deco--izq" aria-hidden="true">✦</span>
+            <span class="pergamino-deco pergamino-deco--der" aria-hidden="true">♡</span>
+
+            <div id="pergamino-scroll-area" class="pergamino-scroll-area">
+              <div id="pergamino-texto" class="pergamino-texto">
+                <!-- ✏️ EDITAR: Encabezado, párrafos y firma del pergamino -->
+                <h2 class="pergamino-saludo">Para ti, siempre:</h2> 
+                <p>Oye, sé que estos días no han sido los más fáciles entre los problemas y el mal rato que te hicieron pasar, y de verdad me da mucha pena verte triste porque no te lo mereces.</p>
+                <p>​Te lo digo con toda honestidad, no te escribo esto solo por pasar el rato ni por compromiso. Me gusta cómo eres, me importa 
+                  cómo te sientes y de verdad quiero conocerte mejor, con calma, sin apuros y yendo en serio contigo. 
+                  Quiero que sepas que conmigo tienes un lugar seguro donde puedes ser tú misma, desahogarte cuando algo te pese y también reírte cuando necesites distraerte.</p>
+                <p>​No tienes que apresurarte a responderme nada ni sentir presión. No soy bueno expresandome, si te soy sincero estaba celoso por ese mongol, escribia algo y lo 
+                  borraba porque me chiveo facil y pues ... bueno, al menos aqui no puedo borrarlo.</p>
+                <p>No me gusta apresurarme, bueno lo iba decir mucho despues pero por eso que pase ayer bueno, senti algo de celos y pues siempre me quedo callado... No queria 
+                  quedarme callado esta vez.</p>
+                <p>No quiero algo para rato u simplemente pasajero, quiero algo serio, apoyarte en las malas y no digo en las buenas porque para eso casi siempre estan todos, pero
+                  en las malas no siempre es asi, por eso quiero apoyarte en todo lo que hagas ya sea como mejorar tu misma, proyectos personales y demás pero contigo, no sé los muñecos u
+                  vtubers, incluso más cosas o no sé tal ves tener un jardin. Bueno ya me estoy emocionando mucho :[</p>
+                <p class="pergamino-firma">Te quiero mucho</p>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="pergamino-rodillo pergamino-rodillo--inf" aria-expanded="false" aria-controls="pergamino-contenido" aria-label="Abrir o cerrar pergamino">
+            <span class="rodillo-remate rodillo-remate--izq" aria-hidden="true"></span>
+            <span class="rodillo-cuerpo" aria-hidden="true"></span>
+            <span class="rodillo-remate rodillo-remate--der" aria-hidden="true"></span>
+          </button>
+
+          <button id="pergamino-sello" class="pergamino-sello" type="button" aria-expanded="false" aria-controls="pergamino-contenido" aria-label="Romper el sello y abrir la carta">
+            <span class="sello-corazon" aria-hidden="true">♥</span>
+          </button>
+
+          <span id="pergamino-hint" class="pergamino-hint" aria-live="polite">toca para abrir</span>
+        </div>
+      </section>
+
+      <!-- TARJETA 3 (Inferior izquierda) -->
+      <div class="tarjeta-slot tarjeta-slot--3">
+        <div class="tarjeta-flipper" role="button" tabindex="0" aria-pressed="false" aria-label="Tarjeta 3: toca para voltear y leer el mensaje">
+          <div class="tarjeta-inner">
+            <div class="tarjeta-cara tarjeta-cara--frente">
+              <!-- ✏️ EDITAR: Ruta y descripción de la imagen 3 -->
+              <img class="tarjeta-img" src="fos.jpg" alt="Imagen 3" loading="eager" decoding="async">
+              <div class="img-fallback" aria-hidden="true"><span>✦</span><small>Foto 3</small></div>
+              <span class="tarjeta-sticker" aria-hidden="true">★</span>
+            </div>
+            <div class="tarjeta-cara tarjeta-cara--atras">
+              <div class="tarjeta-texto-wrap">
+                <!-- ✏️ EDITAR: Texto al reverso de la tarjeta 3 -->
+                <p class="tarjeta-texto">No me gusta hablar por hablar, me importas y preocupas demasiado y no me gustaria que algo malo te llegase a pasar.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- TARJETA 4 (Inferior derecha) -->
+      <div class="tarjeta-slot tarjeta-slot--4">
+        <div class="tarjeta-flipper" role="button" tabindex="0" aria-pressed="false" aria-label="Tarjeta 4: toca para voltear y leer el mensaje">
+          <div class="tarjeta-inner">
+            <div class="tarjeta-cara tarjeta-cara--frente">
+              <!-- ✏️ EDITAR: Ruta y descripción de la imagen 4 -->
+              <img class="tarjeta-img" src="lelouchccc.jpg" alt="Imagen 4" loading="eager" decoding="async">
+              <div class="img-fallback" aria-hidden="true"><span>❀</span><small>Foto 4</small></div>
+              <span class="tarjeta-sticker" aria-hidden="true">✿</span>
+            </div>
+            <div class="tarjeta-cara tarjeta-cara--atras">
+              <div class="tarjeta-texto-wrap">
+                <!-- ✏️ EDITAR: Texto al reverso de la tarjeta 4 -->
+                <p class="tarjeta-texto">No quiero conocer más gente, quiero seguir conociendo las cosas que nadie se ha preocupado en preguntarte.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Capa frontal sutil de pétalos y floretes (profundidad real, sin bloquear clics) -->
+    <div id="lluvia-geranios-frente" class="lluvia-geranios lluvia-geranios--frente" aria-hidden="true"></div>
+  </main>
+
+  <!-- Lógica externa diferida -->
+  <script src="script.js" defer></script>
+</body>
+</html>
